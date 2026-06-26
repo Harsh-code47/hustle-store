@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }} - Hustle Store{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <div class="product-visual large">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}">
+        {% else %}
+            <span>Ebook</span>
+        {% endif %}
+    </div>
+    <div class="detail-copy">
+        <span class="type-label">Ebook</span>
+        <h1>{{ product.title }}</h1>
+        <p class="tagline">{{ product.tagline }}</p>
+        <p>{{ product.description }}</p>
+        <div class="price">Rs. {{ product.price }}</div>
+        <form method="post" action="{% url 'cart_add' product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'cart_detail' %}">
+            <button class="button primary" type="submit">Add to cart</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

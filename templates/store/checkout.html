@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Hustle Store{% endblock %}
+{% block content %}
+<section class="checkout-layout">
+    <form class="checkout-form" method="post">
+        {% csrf_token %}
+        <h1>Checkout</h1>
+        {{ form.full_name }}
+        {{ form.email }}
+        {{ form.phone }}
+        <button class="button primary" type="submit">Continue to payment</button>
+    </form>
+    <aside class="summary">
+        <span>Order total</span>
+        <strong>Rs. {{ cart_total }}</strong>
+        {% for item in cart_items %}
+            <p>{{ item.product.title }} x {{ item.quantity }}</p>
+        {% endfor %}
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Payment Successful - Hustle Store{% endblock %}
+{% block content %}
+<section class="success-box">
+    <span>Payment successful</span>
+    <h1>Thanks, {{ order.full_name }}.</h1>
+    <p>Your order #{{ order.id }} has been confirmed. Ebook download delivery can be connected next.</p>
+    <a class="button primary" href="{% url 'product_list' %}">Browse more ebooks</a>
+</section>
+{% endblock %}

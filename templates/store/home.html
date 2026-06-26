@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Hustle Store - Practical Ebooks{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Learn from focused ebooks</span>
+        <h1>Build skills with concise, practical ebooks.</h1>
+        <p>Readable guides for coding, freelancing, productivity, and building digital products without noisy fluff.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'product_list' %}">Explore ebooks</a>
+            <a class="button ghost" href="#featured">Featured reads</a>
+        </div>
+        <div class="hero-proof">
+            <span>Trusted by self-learners</span>
+            <span>Instant checkout</span>
+            <span>Beginner friendly</span>
+        </div>
+    </div>
+    <div class="hero-panel ebook-stack">
+        <div class="book-cover cover-main">
+            <span>Featured Ebook</span>
+            <strong>Django Web Apps Handbook</strong>
+            <small>Models, templates, checkout, admin</small>
+        </div>
+        <div class="mini-covers">
+            <div>Python</div>
+            <div>Freelance</div>
+            <div>Study</div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div><strong>4+</strong><span>Curated ebooks</span></div>
+    <div><strong>PDF</strong><span>Portable format</span></div>
+    <div><strong>24/7</strong><span>Instant access</span></div>
+    <div><strong>INR</strong><span>Razorpay ready</span></div>
+</section>
+
+<section class="category-strip" id="categories">
+    <a href="{% url 'product_list' %}"><span>01</span>Programming ebooks</a>
+    <a href="{% url 'product_list' %}"><span>02</span>Career guides</a>
+    <a href="{% url 'product_list' %}"><span>03</span>Business ebooks</a>
+    <a href="{% url 'product_list' %}"><span>04</span>Productivity reads</a>
+</section>
+
+<section class="section" id="featured">
+    <div class="section-heading">
+        <h2>Featured picks</h2>
+        <a href="{% url 'product_list' %}">View all</a>
+    </div>
+    <div class="product-grid">
+        {% for product in featured|default:latest %}
+            {% include "store/partials/product_card.html" %}
+        {% empty %}
+            <div class="empty-state">Add your first ebook from the Django admin panel.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="trust-band">
+    <div><strong>Focused catalog</strong><span>Only ebooks, no clutter</span></div>
+    <div><strong>Secure checkout</strong><span>Razorpay order flow</span></div>
+    <div><strong>Admin ready</strong><span>Manage ebooks and orders</span></div>
+</section>
+
+<section class="testimonial-band">
+    <div>
+        <span class="eyebrow">Reader note</span>
+        <h2>Short enough to finish. Practical enough to use.</h2>
+    </div>
+    <p>Hustle Store is designed for learners who want clear guides, fast checkout, and an ebook library that stays focused on useful skills.</p>
+</section>
+{% endblock %}

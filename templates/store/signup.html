@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - Hustle Store{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-panel">
+        <span class="eyebrow">Start reading</span>
+        <h1>Create account</h1>
+        <p>Save your details for ebook orders and a smoother checkout experience.</p>
+
+        <form class="auth-form" method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <label>
+                Name
+                {{ form.full_name }}
+                {{ form.full_name.errors }}
+            </label>
+            <label>
+                Email
+                {{ form.email }}
+                {{ form.email.errors }}
+            </label>
+            <label>
+                Create password
+                {{ form.password }}
+                {{ form.password.errors }}
+            </label>
+            <label>
+                Confirm password
+                {{ form.confirm_password }}
+                {{ form.confirm_password.errors }}
+            </label>
+            <button class="button primary" type="submit">Sign up</button>
+        </form>
+
+        <div class="auth-switch">
+            <span>Already have an account?</span>
+            <a class="button ghost" href="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}">Login instead</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

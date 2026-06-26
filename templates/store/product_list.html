@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ebooks - Hustle Store{% endblock %}
+{% block content %}
+<section class="page-head">
+    {% if query %}
+        <h1>Search results</h1>
+        <p>Showing ebooks matching "{{ query }}".</p>
+    {% else %}
+        <h1>Ebook store</h1>
+        <p>Browse focused guides for programming, career growth, business, and productivity.</p>
+    {% endif %}
+</section>
+
+<section class="product-grid section" id="new">
+    {% for product in products %}
+        {% include "store/partials/product_card.html" %}
+    {% empty %}
+        {% if query %}
+            <div class="empty-state">No ebooks matched "{{ query }}". Try another search.</div>
+        {% else %}
+            <div class="empty-state">No ebooks here yet.</div>
+        {% endif %}
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Cart - Hustle Store{% endblock %}
+{% block content %}
+<section class="page-head">
+    <h1>Your cart</h1>
+    <p>Review your ebooks before checkout.</p>
+</section>
+
+<section class="cart-layout">
+    <div class="cart-lines">
+        {% for item in cart_items %}
+            <div class="cart-line">
+                <div>
+                    <strong>{{ item.product.title }}</strong>
+                    <span>{{ item.quantity }} x Rs. {{ item.product.price }}</span>
+                </div>
+                <div class="line-actions">
+                    <strong>Rs. {{ item.line_total }}</strong>
+                    <form method="post" action="{% url 'cart_remove' item.product.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">Your cart is empty.</div>
+        {% endfor %}
+    </div>
+    <aside class="summary">
+        <span>Total</span>
+        <strong>Rs. {{ cart_total }}</strong>
+        <a class="button primary {% if not cart_items %}disabled{% endif %}" href="{% url 'checkout' %}">Checkout</a>
+    </aside>
+</section>
+{% endblock %}

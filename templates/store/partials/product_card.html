@@ -1,0 +1,22 @@
+<article class="product-card">
+    <a class="product-visual" href="{{ product.get_absolute_url }}">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}">
+        {% else %}
+            <span>Ebook</span>
+        {% endif %}
+    </a>
+    <div class="product-body">
+        <span class="type-label">Ebook</span>
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h3>
+        <p>{{ product.tagline }}</p>
+        <div class="product-footer">
+            <strong>Rs. {{ product.price }}</strong>
+            <form method="post" action="{% url 'cart_add' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit">Add to cart</button>
+            </form>
+        </div>
+    </div>
+</article>

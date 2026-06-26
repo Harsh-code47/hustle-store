@@ -1,0 +1,119 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hustle Store{% endblock %}</title>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("theme");
+                var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+            } catch (error) {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=auth-1">
+    <script defer src="{% static 'js/main.js' %}?v=auth-1"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark image-mark">
+                <img src="{% static 'img/hustle-logo.jpg' %}?v=2" alt="Hustle Store logo">
+            </span>
+            <span>Hustle Store</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-panel" id="siteNav">
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{% url 'product_list' %}">Ebooks</a>
+                <a href="{% url 'home' %}#featured">Featured</a>
+                <a href="{% url 'home' %}#categories">Categories</a>
+                <a href="{% url 'cart_detail' %}">Checkout</a>
+            </nav>
+        </div>
+        <div class="header-actions">
+            <form class="search-form" role="search" action="{% url 'product_list' %}" method="get">
+                <input id="siteSearch" type="search" name="q" value="{{ request.GET.q }}" placeholder="Search ebooks">
+                <button class="search-button" type="submit" aria-label="Search ebooks">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="m21 21-4.35-4.35M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/>
+                    </svg>
+                </button>
+                <kbd>Ctrl K</kbd>
+            </form>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+                <span class="sun-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M12 4.5V2m0 20v-2.5M4.5 12H2m20 0h-2.5M5.64 5.64 3.87 3.87m16.26 16.26-1.77-1.77m0-12.72 1.77-1.77M3.87 20.13l1.77-1.77M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+                    </svg>
+                </span>
+                <span class="moon-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M21 14.2A7.8 7.8 0 0 1 9.8 3 8.9 8.9 0 1 0 21 14.2Z"/>
+                    </svg>
+                </span>
+            </button>
+            <a class="cart-link" href="{% url 'cart_detail' %}">Cart <span>{{ cart_count }}</span></a>
+            {% if request.user.is_authenticated %}
+                <span class="user-chip">{{ request.user.first_name|default:request.user.email }}</span>
+                <a class="auth-link" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="auth-link" href="{% url 'login' %}">Login</a>
+                <a class="auth-link primary" href="{% url 'signup' %}">Sign up</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div>
+            <a class="brand footer-brand" href="{% url 'home' %}">
+                <span class="brand-mark image-mark">
+                    <img src="{% static 'img/hustle-logo.jpg' %}?v=2" alt="Hustle Store logo">
+                </span>
+                <span>Hustle Store</span>
+            </a>
+            <p>Practical ebooks for ambitious learners, creators, students, and builders.</p>
+        </div>
+        <div>
+            <span>Main</span>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'product_list' %}">Ebook store</a>
+            <a href="{% url 'cart_detail' %}">Cart</a>
+        </div>
+        <div>
+            <span>Browse</span>
+            <a href="{% url 'product_list' %}">Programming</a>
+            <a href="{% url 'product_list' %}">Business</a>
+            <a href="{% url 'product_list' %}">Productivity</a>
+        </div>
+        <div>
+            <span>Legal</span>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Refunds</a>
+        </div>
+    </footer>
+</body>
+</html>
