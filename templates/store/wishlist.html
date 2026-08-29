@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist – Hustle Store{% endblock %}
+
+{% block content %}
+<section style="max-width:900px;margin:auto;padding:2rem;">
+  <h1>My Wishlist</h1>
+  {% if wishlist_items %}
+    <div class="product-grid">
+      {% for item in wishlist_items %}
+        <div class="product-card">
+          {% if item.product.cover %}
+            <img src="{{ item.product.cover.url }}" alt="{{ item.product.title }}">
+          {% endif %}
+          <h3><a href="{% url 'product_detail' item.product.slug %}">{{ item.product.title }}</a></h3>
+          <p class="price">Rs. {{ item.product.price }}</p>
+          <form method="post" action="{% url 'remove_from_wishlist' item.product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="button">Remove</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Your wishlist is empty. <a href="{% url 'product_list' %}">Browse ebooks</a> and tap ❤️ to save them here.</p>
+  {% endif %}
+</section>
+{% endblock %}

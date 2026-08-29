@@ -4,6 +4,7 @@ import hashlib
 import razorpay
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
 from django.db import transaction
@@ -13,7 +14,7 @@ from django.views.decorators.http import require_POST
 
 from .cart import Cart
 from .forms import CheckoutForm, LoginForm, SignupForm
-from .models import Order, OrderItem, Product
+from .models import Order, OrderItem, Product, Wishlist
 
 
 def home(request):
@@ -208,6 +209,42 @@ def verify_payment(request, order_id):
     return redirect("checkout")
 
 
+@login_required
 def order_success(request, order_id):
+    """Show successful order page."""
     order = get_object_or_404(Order, id=order_id, status=Order.Status.PAID)
     return render(request, "store/order_success.html", {"order": order})
+
+@login_required
+def dashboard_view(request):
+    """User dashboard with profile summary and recent orders."""
+    recent_orders = Order.objects.filter(user=request.user).order_by('-created_at')[:5]
+    return render(request, "store/dashboard.html", {"orders": recent_orders})
+
+@login_required
+def profile_view(request):
+    """Simple profile page displaying user info."""
+    return render(request, "store/profile.html", {"user": request.user})
+
+@login_required
+def wishlist_view(request):
+    """Display the user's wishlist."""
+    items = Wishlist.objects.filter(user=request.user).select_related('product')
+    return render(request, "store/wishlist.html", {"wishlist_items": items})
+
+@login_required
+@require_POST
+def add_to_wishlist(request, product_id):
+    """Add a product to the user's wishlist."""
+    product = get_object_or_404(Product, id=product_id, is_active=True)
+    Wishlist.objects.get_or_create(user=request.user, product=product)
+    messages.success(request, f"{product.title} added to your wishlist.")
+    return redirect(request.POST.get("next") or "wishlist")
+
+@login_required
+@require_POST
+def remove_from_wishlist(request, product_id):
+    """Remove a product from the user's wishlist."""
+    Wishlist.objects.filter(user=request.user, product_id=product_id).delete()
+    messages.success(request, "Removed from your wishlist.")
+    return redirect("wishlist")

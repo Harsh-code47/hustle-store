@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Profile – Hustle Store{% endblock %}
+
+{% block content %}
+<section style="max-width:800px;margin:auto;padding:2rem;">
+  <h1>Your Profile</h1>
+  <div style="background:var(--soft);border-radius:12px;padding:2rem;margin-top:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    <h2 style="margin-bottom:1rem;">Welcome, {{ request.user.get_full_name|default:request.user.username }}</h2>
+    <p style="margin:.5rem 0;"><strong>Email:</strong> {{ request.user.email }}</p>
+    <p style="margin:.5rem 0;"><strong>Joined:</strong> {{ request.user.date_joined|date:"F j, Y" }}</p>
+  </div>
+  <div style="margin-top:1.5rem;">
+    <a class="button primary" href="{% url 'wishlist' %}">View Wishlist</a>
+    <a class="button" href="{% url 'dashboard' %}">Dashboard</a>
+    <a class="button" href="{% url 'product_list' %}">Shop Ebooks</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – Hustle Store{% endblock %}
+
+{% block content %}
+<section class="dashboard-layout" style="max-width:800px;margin:auto;padding:2rem;">
+  <h1>Welcome, {{ request.user.get_full_name|default:request.user.email }}</h1>
+  <h2>Recent Orders</h2>
+  {% if orders %}
+    <table class="order-table" style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="background:var(--soft);">
+          <th style="padding:8px;text-align:left;">Order #</th>
+          <th style="padding:8px;text-align:left;">Date</th>
+          <th style="padding:8px;text-align:left;">Status</th>
+          <th style="padding:8px;text-align:left;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr style="border-bottom:1px solid var(--line);">
+          <td style="padding:8px;">#{{ order.id }}</td>
+          <td style="padding:8px;">{{ order.created_at|date:"M d, Y" }}</td>
+          <td style="padding:8px;">{{ order.get_status_display }}</td>
+          <td style="padding:8px;">Rs. {{ order.amount }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You have not placed any orders yet.</p>
+  {% endif %}
+  <div style="margin-top:1.5rem;">
+    <a class="button primary" href="{% url 'profile' %}">View Profile</a>
+    <a class="button" href="{% url 'product_list' %}">Shop More Ebooks</a>
+    <a class="button" href="{% url 'logout' %}">Logout</a>
+  </div>
+</section>
+{% endblock %}
